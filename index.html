@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
 <title>SCStudio UnlimitVPN · Подписки Happ</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;width:min(1120px,91%);background:#f5f8ff;color:#112448;font:16px/1.5 "Segoe UI",sans-serif}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:24px 0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}strong{font-size:20px;letter-spacing:-.7px}strong i{background:#214ceb;color:white;border-radius:12px;padding:0 9px;font:bold 31px Arial;vertical-align:middle;margin-right:9px}nav{gap:24px;font-size:14px}main{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:5%;padding:55px 0}h1{font-size:clamp(38px,5vw,68px);line-height:1.05;letter-spacing:-.055em;margin:0}p,small,footer{color:#516381}p{font-size:18px;max-width:410px}article{position:relative}svg{display:block;width:100%;max-width:460px}section{background:white;padding:clamp(18px,3vw,38px);border-radius:27px;box-shadow:0 18px 65px #264e9b12;border:1px solid #dee6f5}h2{font-size:26px;letter-spacing:-.8px;margin:0 0 22px}button,input,textarea{font:inherit;color:inherit;border:none;border-radius:12px;padding:14px;width:100%}button{background:#214ceb;color:white;cursor:pointer;font-weight:600}button:hover{filter:brightness(.93)}.row{background:#edf2fc;border-radius:14px;padding:5px;margin-bottom:24px;gap:3px}.row button{background:transparent;color:#50617b;padding:10px 3px;font-size:14px}.row button[aria-selected=true]{background:white;color:#214ceb;box-shadow:0 2px 6px #11337314}textarea,input{background:#f9fbff;border:1px solid #cbd6ec;margin:8px 0;resize:vertical}label{font-weight:600;font-size:15px}small{display:block;font-size:14px;margin:6px 0 20px}details{padding:16px 0;border-top:1px solid #d8e1f2}summary{cursor:pointer;font-weight:600}details p{font-size:15px;max-width:760px}footer{padding:22px 0;font-size:14px}#msg{color:#8b372c;overflow-wrap:anywhere}#result{text-align:center;overflow-wrap:anywhere}img{width:min(100%,245px);image-rendering:pixelated}ol{text-align:left;max-height:215px;overflow:auto}#clear{color:#214ceb;background:none;padding:9px}#result a{display:block;color:#214ceb;font-weight:bold;margin:12px}button:focus-visible,a:focus-visible{outline:3px solid #ed963e}
 @media(max-width:760px){main{display:block;padding:25px 0}svg{height:145px;margin:auto}nav{gap:10px}nav a:first-child{display:none}strong{font-size:16px}p{font-size:16px}header{padding:16px 0}section{margin-top:12px}footer{flex-wrap:wrap}}
-</style>
-<header><strong><i>∞</i>SCStudio</strong><nav><a href="#faq">Как это работает</a><a href="https://github.com/6opka7777/scstudio-unlimitvpn">GitHub ↗</a><a href="https://scstudio.tech">scstudio.tech ↗</a></nav></header>
+#panel{margin-top:16px}#register{margin-bottom:10px}#notice{overflow-wrap:anywhere}#panel .row{margin:10px 0}#panel summary{color:#214ceb}</style>
+<header><strong><i>∞</i>SCStudio</strong><nav><a href="https://t.me/scstudio_unlock_bot">Telegram ↗</a><a href="https://github.com/6opka7777/scstudio-unlimitvpn">GitHub ↗</a><a href="https://scstudio.tech">scstudio.tech ↗</a></nav></header>
 <main><article><h1>UnlimitVPN</h1><p>Перенесите подписку в Happ целиком. Все доступные локации останутся в одном списке.</p>
 <svg viewBox="0 0 460 223" aria-hidden="true">
 <defs><linearGradient id="sea" x2=".8" y2="1"><stop stop-color="#a6edff"/><stop offset=".6" stop-color="#4679ff"/><stop offset="1" stop-color="#203bd5"/></linearGradient></defs>
@@ -19,10 +19,20 @@
 <div class="row"><button id="urlTab" aria-selected="true">Подписка</button><button id="listTab" aria-selected="false">Список локаций</button></div>
 <label for="source" id="caption">Ссылка на подписку</label>
 <textarea id="source" autocomplete="off" spellcheck="false" placeholder="https://…" rows="3"></textarea>
-<small id="hint">Ссылка обрабатывается в браузере. Сайт не получает ключи и не меняет лимиты провайдера.</small>
+<small id="hint">Ссылка обрабатывается в браузере. В кабинет передаётся только зашифрованная копия при сохранении.</small>
 <button id="go">Создать QR-код</button>
 <div id="msg" role="status"></div><div id="result"></div>
-<button hidden id="clear">Очистить</button></section></main>
+<button hidden id="clear">Очистить</button><details id="panel"><summary>Личный кабинет · бесплатно</summary>
+<div id="signin"><small>Войдите с любого устройства по секретному коду. Он открывает все ваши ссылки. Храните его отдельно.</small>
+<input id="code" type="password" autocomplete="off" placeholder="Код доступа" aria-label="Код доступа">
+<div class="row"><button id="show">Показать / скрыть</button><button id="new">Получить код</button></div>
+<button hidden id="register">Создать кабинет</button><button id="enter">Войти</button></div>
+<div id="account" hidden><small>Выберите запись для импорта. Чтобы сохранить новую ссылку, вставьте её в поле подписки выше.</small><div id="entries"></div>
+<input id="label" placeholder="Название подписки" maxlength="70" aria-label="Название подписки">
+<button id="save">Сохранить подписку</button>
+<div class="row"><button id="logout">Выйти</button><button id="erase">Удалить кабинет</button></div></div>
+<div id="notice" role="status"></div></details>
+</section></main>
 <div id="faq">
 <details><summary>Как добавить все локации в Happ?</summary><p>Вставьте исходную ссылку и отсканируйте QR-код в Happ. На этом же устройстве скопируйте ссылку и выберите «+» → «Из буфера обмена». Для обновлений используйте подписку. Список из файла или текста — разовый снимок.</p></details>
 <details><summary>Почему вместо стран виден лимит устройств?</summary><p>Happ получает только то, что выдал провайдер. Если доступ ограничен, проверьте зарегистрированные устройства в личном кабинете провайдера. UnlimitVPN не меняет тариф и не передаёт ваш интернет-трафик. Не публикуйте QR-код.</p></details>
@@ -45,7 +55,7 @@ function mode(value){
  $('listTab').setAttribute('aria-selected',list)
  $('caption').textContent=list?'Конфигурации из экспорта':'Ссылка на подписку'
  input.placeholder=list?'vless://… или JSON, Base64':'https://…'
- $('hint').textContent=list?'Проверка выполняется локально. Порядок и повторы сохраняются.':'Ссылка обрабатывается в браузере. Сайт не получает ключи и не меняет лимиты провайдера.'
+ $('hint').textContent=list?'Проверка выполняется локально. Порядок и повторы сохраняются.':'Ссылка обрабатывается в браузере. В кабинет передаётся только зашифрованная копия при сохранении.'
  $('go').textContent=list?'Проверить список':'Создать QR-код'
  $('clear').click()
 }
@@ -104,4 +114,5 @@ $('go').onclick=()=>{
   $('msg').textContent=list?'Не удалось прочитать весь список. Проверьте формат. Частичный импорт отключён.':'Проверьте HTTPS-ссылку. Очень длинные ссылки скопируйте в Happ вручную.'
  }
 }
-</script></html>
+</script><script src="vault.js"></script></html>
+

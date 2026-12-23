@@ -1,4 +1,15 @@
 services:
+  unlimited:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - accounts:/data
+  bot:
+    profiles: [telegram]
+    build: .
+    restart: unless-stopped
+    command: ["node","bot.mjs"]
+    env_file: bot.env
   web:
     image: caddy:2-alpine
     restart: unless-stopped
@@ -9,8 +20,7 @@ services:
       SITE: ${SITE:-localhost}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./index.html:/srv/index.html:ro
-      - ./qr.js:/srv/qr.js:ro
       - certs:/data
 volumes:
   certs:
+  accounts:

@@ -1,3 +1,5 @@
 .env
 node_modules/
 __pycache__/
+bot.env
+*.sqlite

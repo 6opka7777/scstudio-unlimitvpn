@@ -1,6 +1,5 @@
 {$SITE} {
-    root * /srv
-    header X-Frame-Options DENY
-    header X-Content-Type-Options nosniff
-    file_server
+ reverse_proxy unlimited:8080 {
+  header_up X-Real-IP {remote_host}
+ }
 }
