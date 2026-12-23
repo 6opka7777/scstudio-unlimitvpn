@@ -1,0 +1,15 @@
+unlimited1.scstudio.tech {
+    header X-Content-Type-Options nosniff
+    header X-Frame-Options DENY
+    header Cache-Control "private, no-store"
+    header Referrer-Policy no-referrer
+    handle_path /s/* {
+        root * /var/lib/sc-feeds
+        header Content-Type "text/plain; charset=utf-8"
+        header Profile-Update-Interval 6
+        file_server
+    }
+    handle {
+        redir https://unlimited.scstudio.tech/ 302
+    }
+}

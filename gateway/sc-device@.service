@@ -1,0 +1,22 @@
+[Unit]
+Description=SCStudio device %i
+After=network-online.target
+[Service]
+DynamicUser=yes
+LoadCredential=device.json:/opt/sc-gateway/%i.jsonconf
+ExecStart=/usr/local/bin/sc-xray run -format json -config %d/device.json
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressAllow=127.0.0.53/32 127.0.0.54/32
+IPAddressDeny=127.0.0.0/8 ::1/128 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16 100.64.0.0/10 fc00::/7 fe80::/10
+[Install]
+WantedBy=multi-user.target
+
+
