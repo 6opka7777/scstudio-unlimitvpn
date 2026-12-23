@@ -1,0 +1,6 @@
+{$SITE} {
+    root * /srv
+    header X-Frame-Options DENY
+    header X-Content-Type-Options nosniff
+    file_server
+}
