@@ -2,6 +2,8 @@ services:
   unlimited:
     build: .
     restart: unless-stopped
+    environment:
+      APP_URL: https://${SITE:-localhost}/
     volumes:
       - accounts:/data
   bot:
@@ -24,3 +26,4 @@ services:
 volumes:
   certs:
   accounts:
+

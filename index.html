@@ -20,6 +20,10 @@
 <label for="source" id="caption">Ссылка на подписку</label>
 <textarea id="source" autocomplete="off" spellcheck="false" placeholder="https://…" rows="3"></textarea>
 <small id="hint">Ссылка обрабатывается в браузере. В кабинет передаётся только зашифрованная копия при сохранении.</small>
+<div id="gateway"><label for="slot">Устройство по подписке</label>
+<select id="slot" style="font:inherit;padding:10px;width:100%;margin:8px 0 12px;border:1px solid #cbd6ec;border-radius:12px"></select>
+<button id="issue">Получить ссылку для Happ</button>
+<small>Для одобренных подписок с узлами SCStudio. На сервер отправляется отпечаток ссылки. Для обычной подписки используйте QR-код ниже.</small></div>
 <button id="go">Создать QR-код</button>
 <div id="msg" role="status"></div><div id="result"></div>
 <button hidden id="clear">Очистить</button><details id="panel"><summary>Личный кабинет · бесплатно</summary>
@@ -51,6 +55,7 @@ input.oninput=reset
 $('clear').onclick=()=>{input.value='';reset();input.focus()}
 function mode(value){
  list=value
+ $('gateway').hidden=list||location.protocol==='file:'
  $('urlTab').setAttribute('aria-selected',!list)
  $('listTab').setAttribute('aria-selected',list)
  $('caption').textContent=list?'Конфигурации из экспорта':'Ссылка на подписку'
@@ -108,11 +113,51 @@ $('go').onclick=()=>{
   const copy=append('button',list?'Скопировать все записи':'Скопировать ссылку')
   copy.onclick=async()=>{
    try{await navigator.clipboard.writeText(payload);copy.textContent='Скопировано'}
-   catch{input.value=payload;input.select();$('msg').textContent='Скопируйте выделенный текст вручную.'}
+   catch{const field=$('issued')||input;field.value=payload;field.select();$('msg').textContent='Скопируйте выделенный текст вручную.'}
   }
  }catch{
   $('msg').textContent=list?'Не удалось прочитать весь список. Проверьте формат. Частичный импорт отключён.':'Проверьте HTTPS-ссылку. Очень длинные ссылки скопируйте в Happ вручную.'
  }
 }
+
+function slots(count){
+ const slot=$('slot'),prev=slot.value
+ slot.replaceChildren()
+ for(let i=0;i<count;i++)slot.add(new Option('Устройство '+(i+1),String(i)))
+ if(prev&&Number(prev)<count)slot.value=prev
+}
+slots(1)
+if(/^#[a-zA-Z0-9_-]{43}$/.test(location.hash)&&location.hostname==='unlimited.scstudio.tech'){
+ input.value=location.href
+ history.replaceState(null,'',location.pathname)
+ reset()
+}
+$('gateway').hidden=location.protocol==='file:'
+input.addEventListener('input',()=>slots(1))
+$('issue').onclick=async()=>{
+ const original=input.value.trim()
+ reset()
+ if(!/^https:\/\/[^\s]+$/.test(original))return $('msg').textContent='Вставьте HTTPS-ссылку подписки.'
+ $('issue').disabled=true
+ try{
+  const owner=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(original))),n=>n.toString(16).padStart(2,'0')).join('')
+  const r=await fetch('./issue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({owner,slot:Number($('slot').value)})})
+  if(input.value.trim()!==original||list)return
+  if(r.status===403)return $('msg').textContent='Для этой ссылки нет выделенного профиля SCStudio. Проверьте подписку или номер устройства.'
+  if(!r.ok)throw Error()
+  const data=await r.json()
+  slots(data.count)
+  input.value=data.url
+  $('go').click()
+  input.value=original
+  const field=document.createElement('input')
+  field.readOnly=true;field.value=data.url;field.id='issued';field.onclick=()=>field.select()
+  result.prepend(field)
+  $('msg').textContent='Ссылка готова. Доступно устройств — '+data.count+'.'
+  result.scrollIntoView({block:'nearest'})
+ }catch{$('msg').textContent='Не удалось получить ссылку. Повторите позже.'}
+ finally{$('issue').disabled=false}
+}
+$('slot').onchange=reset
 </script><script src="vault.js"></script></html>
 

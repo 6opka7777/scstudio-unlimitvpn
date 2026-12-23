@@ -14,7 +14,7 @@ def run(*args):
     subprocess.run(args, check=True, cwd=pathlib.Path(__file__).resolve().parent)
 
 run("ssh", host, "docker compose version && mkdir -p scstudio-unlimitvpn")
-run("scp", "index.html", "qr.js", "vault.js", "server.mjs", "bot.mjs", "Dockerfile", ".dockerignore", "compose.yaml", "Caddyfile",
+run("scp", "index.html", "qr.js", "vault.js", "server.mjs", "issue.mjs", "bot.mjs", "Dockerfile", ".dockerignore", "compose.yaml", "Caddyfile",
     host + ":scstudio-unlimitvpn/")
 run("ssh", host, "cd scstudio-unlimitvpn && echo SITE=" + domain +
     " > .env && docker compose up -d && docker compose ps")

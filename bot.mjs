@@ -7,7 +7,7 @@ async function call(method,body={}){
  if(!result.ok)throw Error(String(response.status))
  return result.result
 }
-const button={text:'Открыть кабинет',web_app:{url}}
+const button={text:'Получить ссылку',web_app:{url}}
 let offset=0,ready=false
 while(true){
  try{
@@ -22,7 +22,7 @@ while(true){
    offset=update.update_id+1
    const m=update.message
    if(m?.chat.type!=='private'||!m.text?.startsWith('/'))continue
-   const text=m.text.startsWith('/help')?'Откройте кабинет, вставьте исходную HTTPS-ссылку, скопируйте её и добавьте в Happ через «+» → «Из буфера обмена». Список и лимиты определяет провайдер.':'SCStudio UnlimitVPN · Бесплатный кабинет подписок Happ. Сохраняйте ссылки и переносите их между устройствами. Не отправляйте ключи и коды доступа в чат.'
+   const text=m.text.startsWith('/help')?'Откройте кабинет, вставьте исходную HTTPS-ссылку, нажмите «Получить ссылку для Happ», выберите выделенное устройство, скопируйте результат и добавьте в Happ через «+» → «Из буфера обмена». Список и лимиты определяет провайдер.':'SCStudio UnlimitVPN · Бесплатный кабинет подписок Happ. Получите ссылку для выделенного профиля SCStudio в мини-приложении. Не отправляйте ключи и коды доступа в чат.'
    await call('sendMessage',{chat_id:m.chat.id,text,reply_markup:{inline_keyboard:[[button],[{text:'Открыть в браузере',url}]]}})
   }
  }catch{console.log('Retrying Telegram API');await new Promise(r=>setTimeout(r,5000))}
